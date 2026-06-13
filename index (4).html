@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Step IN </title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Step IN</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Step Culture | Premium Handmade Shoes – Full Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #0a2e1f, #1a5d3a, #0d3b2a, #1e3a5f, #2e1a5d, #5a1a3a, #1a5d3a);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container { max-width: 1300px; margin: 0 auto; padding: 20px 24px; }
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            background: rgba(0,0,0,0.45); backdrop-filter: blur(15px); border-radius: 80px;
+            padding: 12px 32px; margin-bottom: 30px; border: 1px solid rgba(46,204,113,0.4);
+        }
+        .brand-name { font-size: 1.9rem; font-weight: 800; color: #fff; }
+        .brand-name span { color: #2ecc71; text-shadow: 0 0 8px rgba(46,204,113,0.5); }
+        .slogan { font-size: 0.75rem; color: #a8e6cf; }
+        .admin-btn {
+            background: rgba(46,204,113,0.15); border: 1px solid rgba(46,204,113,0.6);
+            color: #2ecc71; padding: 10px 28px; border-radius: 40px; font-weight: 600;
+            cursor: pointer; transition: 0.3s;
+        }
+        .admin-btn:hover { background: #2ecc71; color: #0a2e1f; transform: scale(1.02); }
+        .trust-badges {
+            display: flex; justify-content: space-around; flex-wrap: wrap; gap: 15px;
+            background: rgba(0,0,0,0.35); backdrop-filter: blur(10px); border-radius: 60px;
+            padding: 15px 25px; margin-bottom: 30px; border: 1px solid rgba(46,204,113,0.35);
+        }
+        .badge { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: #e8f5e9; }
+        .badge i { font-size: 1.3rem; color: #2ecc71; }
+        .hero {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            background: rgba(0,0,0,0.35); backdrop-filter: blur(12px); border-radius: 48px;
+            padding: 30px 40px; margin-bottom: 45px; border: 1px solid rgba(46,204,113,0.4);
+        }
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 2.8rem; color: white; }
+        .hero-text h1 span { color: #2ecc71; }
+        .offer-badge {
+            background: linear-gradient(135deg, #2ecc71, #27ae60); display: inline-block;
+            padding: 6px 22px; border-radius: 40px; margin: 15px 0; font-size: 0.85rem;
+            font-weight: bold; color: white; box-shadow: 0 0 15px rgba(46,204,113,0.4);
+        }
+        .hero-text ul li { margin: 10px 0; color: #e8f5e9; }
+        .hero-text ul li i { color: #2ecc71; margin-right: 12px; }
+        .hero-model { flex: 1; text-align: center; }
+        .hero-model img { 
+            max-width: 100%; 
+            border-radius: 30px; 
+            border: 3px solid #2ecc71; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+        .hero-model img:hover { transform: scale(1.02); }
+        .admin-panel {
+            display: none; background: rgba(0,0,0,0.88); backdrop-filter: blur(20px);
+            border-radius: 36px; padding: 28px; margin-bottom: 40px; border: 1px solid #2ecc71;
+        }
+        .admin-panel.show { display: block; }
+        .admin-panel h3 { color: #2ecc71; margin-bottom: 18px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { color: #a8e6cf; display: block; margin-bottom: 5px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px 16px; border-radius: 30px; border: none;
+            background: #1a2a1f; color: white;
+        }
+        .btn-save {
+            background: linear-gradient(135deg, #2ecc71, #27ae60); border: none;
+            padding: 12px 32px; border-radius: 40px; font-weight: bold; cursor: pointer;
+            margin-top: 10px; color: white; transition: 0.2s;
+        }
+        .btn-save:hover { transform: scale(1.02); box-shadow: 0 0 15px rgba(46,204,113,0.5); }
+        .section-title { text-align: center; margin: 40px 0 25px; }
+        .section-title h2 { font-size: 2rem; color: white; }
+        .section-title p { color: #a8e6cf; }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+        .product-card {
+            background: rgba(0,0,0,0.55); backdrop-filter: blur(12px); border-radius: 28px;
+            overflow: hidden; border: 1px solid rgba(46,204,113,0.4); transition: 0.3s;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-8px); border-color: #2ecc71; }
+        .sale-badge {
+            position: absolute; top: 12px; left: 12px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            padding: 5px 14px; border-radius: 30px; font-size: 0.7rem; font-weight: bold; color: white;
+        }
+        .product-img { height: 230px; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,0.3); }
+        .product-img img { width: 100%; height: 100%; object-fit: contain; }
+        .product-info { padding: 16px; text-align: center; }
+        .product-title { font-size: 1.1rem; font-weight: 700; color: #fff; }
+        .product-desc { color: #b8e6cf; font-size: 0.7rem; margin-bottom: 8px; }
+        .price { display: flex; justify-content: center; gap: 12px; margin: 10px 0; }
+        .old-price { text-decoration: line-through; color: #9eab9a; }
+        .new-price { color: #2ecc71; font-size: 1.3rem; font-weight: 800; }
+        .btn-group { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .btn-wa, .btn-form, .btn-edit, .btn-delete {
+            padding: 6px 12px; border-radius: 40px; font-size: 0.7rem; font-weight: 600;
+            border: none; cursor: pointer;
+        }
+        .btn-wa { background: #25D366; color: black; }
+        .btn-form { background: #6c63ff; color: white; }
+        .btn-edit { background: #f39c12; color: black; }
+        .btn-delete { background: #e74c3c; color: white; }
+        .why-choose {
+            background: rgba(0,0,0,0.45); backdrop-filter: blur(12px); border-radius: 48px;
+            padding: 40px 30px; margin: 50px 0; text-align: center; border: 1px solid rgba(46,204,113,0.4);
+        }
+        .why-choose h3 { color: #2ecc71; font-size: 1.8rem; margin-bottom: 30px; }
+        .features { display: flex; flex-wrap: wrap; justify-content: center; gap: 35px; }
+        .feature { text-align: center; width: 170px; }
+        .feature i { font-size: 2.5rem; color: #2ecc71; margin-bottom: 12px; }
+        .feature h4 { color: white; }
+        .feature p { font-size: 0.7rem; color: #a8e6cf; }
+        footer {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 35px 30px;
+            margin-top: 50px;
+            text-align: center;
+            border: 1px solid rgba(46,204,113,0.3);
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        .footer-section {
+            flex: 1;
+            min-width: 180px;
+        }
+        .footer-section h4 {
+            color: #2ecc71;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+        .footer-section p, .footer-section a {
+            color: #c8e6df;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            text-decoration: none;
+        }
+        .footer-section a:hover { color: #2ecc71; }
+        .copyright {
+            color: #a8e6cf;
+            font-size: 0.75rem;
+            border-top: 1px solid rgba(46,204,113,0.3);
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-content {
+            background: #0a1f12; padding: 28px; border-radius: 38px; width: 90%;
+            max-width: 450px; border: 1px solid #2ecc71;
+        }
+        .modal-content input, .modal-content textarea {
+            width: 100%; padding: 12px; margin: 8px 0; border-radius: 30px;
+            border: none; background: #1e2a1f; color: white;
+        }
+        .modal-content h3 { color: #2ecc71; }
+        @media (max-width: 750px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 2rem; }
+            .product-img { height: 180px; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="navbar">
+        <div><div class="brand-name"><span>Step</span> Culture</div><div class="slogan" id="sloganText">Handmade Shoes – A Gentleman's Choice</div></div>
+        <button class="admin-btn" id="adminToggleBtn"><i class="fas fa-crown"></i> Admin Panel</button>
+    </div>
+    <div class="trust-badges" id="trustBadgesContainer"></div>
+    <div class="hero">
+        <div class="hero-text" id="heroTextContainer"></div>
+        <div class="hero-model">
+            <img id="heroModelImage" src="https://images.pexels.com/photos/1468379/pexels-photo-1468379.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Gentleman wearing handmade shoes">
+        </div>
+    </div>
+    <div id="adminPanel" class="admin-panel">
+        <h3><i class="fas fa-edit"></i> Full Page Editor</h3>
+        <div class="form-group"><label>Slogan (under logo)</label><input type="text" id="editSlogan" placeholder="Handmade Shoes – A Gentleman's Choice"></div>
+        <div class="form-group"><label>Main Heading (use # for green)</label><input type="text" id="editHeading" placeholder="Step Into Comfort #& Style"></div>
+        <div class="form-group"><label>Offer Text</label><input type="text" id="editOffer" placeholder="🔥 Limited Time Offer: Up to 40% OFF 🔥"></div>
+        <div class="form-group"><label>Benefits (comma)</label><input type="text" id="editBenefits" placeholder="100% Handmade,Free Shipping,Cash on Delivery,Easy Returns"></div>
+        <div class="form-group"><label>Rating Text</label><input type="text" id="editRating" placeholder="⭐ 4.9/5 Rating from 1500+ Reviews"></div>
+        <h4 style="color:#2ecc71;">Trust Badges (icon:text)</h4>
+        <div class="form-group"><label>Badge 1</label><input type="text" id="badge1" placeholder="fa-truck:Free Delivery"></div>
+        <div class="form-group"><label>Badge 2</label><input type="text" id="badge2" placeholder="fa-wallet:Cash on Delivery"></div>
+        <div class="form-group"><label>Badge 3</label><input type="text" id="badge3" placeholder="fa-undo-alt:7 Days Exchange"></div>
+        <div class="form-group"><label>Badge 4</label><input type="text" id="badge4" placeholder="fa-certificate:1 Year Warranty"></div>
+        <div class="form-group"><label>Badge 5</label><input type="text" id="badge5" placeholder="fa-star:5000+ Happy Customers"></div>
+        <h4 style="color:#2ecc71;">Why Choose Us (icon:title:desc)</h4>
+        <div class="form-group"><label>Feature 1</label><input type="text" id="feature1" placeholder="fa-hand-sparkles:100% Handmade:Pure craftsmanship"></div>
+        <div class="form-group"><label>Feature 2</label><input type="text" id="feature2" placeholder="fa-gem:Premium Leather:Imported quality"></div>
+        <div class="form-group"><label>Feature 3</label><input type="text" id="feature3" placeholder="fa-shipping-fast:Fast Delivery:2-3 days"></div>
+        <div class="form-group"><label>Feature 4</label><input type="text" id="feature4" placeholder="fa-headset:24/7 Support:WhatsApp support"></div>
+        <div class="form-group"><label>Feature 5</label><input type="text" id="feature5" placeholder="fa-tags:Best Prices:Direct from workshop"></div>
+        <div class="form-group"><label>Footer Address / Contact</label><input type="text" id="footerAddress" placeholder="123 Business Street, Lahore, Pakistan | Phone: +92 300 1234567 | Email: info@stepculture.com"></div>
+        <div class="form-group"><label>Copyright Text</label><input type="text" id="copyrightText" placeholder="© 2025 Step Culture – All Rights Reserved. Handmade Shoes for Gentlemen"></div>
+        <button class="btn-save" id="saveAllContent"><i class="fas fa-save"></i> Save All Changes</button>
+    </div>
+    <div class="section-title"><h2><i class="fas fa-shoe-prints"></i> Our Premium Collection</h2><p>Handcrafted for gentlemen</p></div>
+    <div class="products-grid" id="productsGrid"></div>
+    <div id="whyChooseContainer"></div>
+    <footer id="footerContainer"></footer>
+</div>
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModal" style="float:right; font-size:28px; cursor:pointer; color:#2ecc71;">&times;</span>
+        <h3>Order Form</h3>
+        <form id="orderFormModal">
+            <input type="text" id="modalProductName" readonly>
+            <input type="text" id="customerName" placeholder="Your Name" required>
+            <input type="tel" id="phoneNumber" placeholder="WhatsApp Number" required>
+            <input type="text" id="city" placeholder="City">
+            <textarea id="address" rows="2" placeholder="Address"></textarea>
+            <button type="submit" style="background:#25D366; color:black; padding:12px; border-radius:40px; width:100%; font-weight:bold;">Send on WhatsApp</button>
+        </form>
+    </div>
+</div>
+<script>
+    let products = [];
+    function setDefaultContent() {
+        document.getElementById('editSlogan').value = "Handmade Shoes – A Gentleman's Choice";
+        document.getElementById('editHeading').value = "Step Into Comfort #& Style";
+        document.getElementById('editOffer').value = "🔥 Limited Time Offer: Up to 40% OFF 🔥";
+        document.getElementById('editBenefits').value = "100% Handmade,Free Shipping,Cash on Delivery,Easy Returns";
+        document.getElementById('editRating').value = "⭐ 4.9/5 Rating from 1500+ Reviews";
+        document.getElementById('badge1').value = "fa-truck:Free Delivery (Lhr/Isb)";
+        document.getElementById('badge2').value = "fa-wallet:Cash on Delivery";
+        document.getElementById('badge3').value = "fa-undo-alt:7 Days Exchange";
+        document.getElementById('badge4').value = "fa-certificate:1 Year Warranty";
+        document.getElementById('badge5').value = "fa-star:5000+ Happy Customers";
+        document.getElementById('feature1').value = "fa-hand-sparkles:100% Handmade:Pure craftsmanship";
+        document.getElementById('feature2').value = "fa-gem:Premium Leather:Imported quality";
+        document.getElementById('feature3').value = "fa-shipping-fast:Fast Delivery:2-3 working days";
+        document.getElementById('feature4').value = "fa-headset:24/7 Support:WhatsApp support";
+        document.getElementById('feature5').value = "fa-tags:Best Prices:Direct from workshop";
+        document.getElementById('footerAddress').value = "📍 123 Business Street, Lahore, Pakistan | 📞 +92 300 1234567 | ✉️ info@stepculture.com";
+        document.getElementById('copyrightText').value = "© 2025 Step Culture – All Rights Reserved. Handmade Shoes for Gentlemen";
+    }
+    function loadContent() {
+        const saved = localStorage.getItem('stepCultureFullContent');
+        if(saved) {
+            const data = JSON.parse(saved);
+            document.getElementById('editSlogan').value = data.slogan || "";
+            document.getElementById('editHeading').value = data.heading || "";
+            document.getElementById('editOffer').value = data.offer || "";
+            document.getElementById('editBenefits').value = data.benefits || "";
+            document.getElementById('editRating').value = data.rating || "";
+            for(let i=1;i<=5;i++) document.getElementById(`badge${i}`).value = data.badges?.[i-1] || "";
+            for(let i=1;i<=5;i++) document.getElementById(`feature${i}`).value = data.features?.[i-1] || "";
+            document.getElementById('footerAddress').value = data.footerAddress || "";
+            document.getElementById('copyrightText').value = data.copyright || "";
+        } else setDefaultContent();
+        renderAllContent();
+    }
+    function renderAllContent() {
+        document.getElementById('sloganText').innerText = document.getElementById('editSlogan').value;
+        let heading = document.getElementById('editHeading').value.replace(/#/g,'<span>').replace(/&/g,'</span>');
+        let benefits = document.getElementById('editBenefits').value.split(',').filter(b=>b.trim());
+        let benefitsHtml = '<ul>'+benefits.map(b=>`<li><i class="fas fa-check-circle"></i> ${b.trim()}</li>`).join('')+'</ul>';
+        document.getElementById('heroTextContainer').innerHTML = `<h1>${heading}</h1><div class="offer-badge">${document.getElementById('editOffer').value}</div>${benefitsHtml}<p style="color:#2ecc71; font-weight:bold;">${document.getElementById('editRating').value}</p>`;
+        let badgesHtml = ''; for(let i=1;i<=5;i++) { let val = document.getElementById(`badge${i}`).value; if(val) { let [icon,text]=val.split(':'); badgesHtml+=`<div class="badge"><i class="fas ${icon}"></i> ${text}</div>`; } }
+        document.getElementById('trustBadgesContainer').innerHTML = badgesHtml;
+        let featuresHtml = '<div class="features">'; for(let i=1;i<=5;i++) { let val = document.getElementById(`feature${i}`).value; if(val) { let [icon,title,desc]=val.split(':'); featuresHtml+=`<div class="feature"><i class="fas ${icon}"></i><h4>${title}</h4><p>${desc}</p></div>`; } }
+        featuresHtml += '</div>';
+        document.getElementById('whyChooseContainer').innerHTML = `<div class="why-choose"><h3>🌟 Why Choose Step Culture?</h3>${featuresHtml}<p style="margin-top:25px; color:#2ecc71; font-weight:bold;">🏆 Pakistan's Most Trusted Handmade Shoe Brand 🏆</p></div>`;
+        let footerAddr = document.getElementById('footerAddress').value;
+        let copyright = document.getElementById('copyrightText').value;
+        document.getElementById('footerContainer').innerHTML = `
+            <div class="footer-content">
+                <div class="footer-section"><h4><i class="fas fa-store"></i> Step Culture</h4><p>${footerAddr.split('|')[0] || ''}</p></div>
+                <div class="footer-section"><h4><i class="fas fa-phone-alt"></i> Contact</h4><p>${footerAddr.split('|')[1] || ''}<br>${footerAddr.split('|')[2] || ''}</p></div>
+                <div class="footer-section"><h4><i class="fas fa-clock"></i> Hours</h4><p>Mon-Sat: 10am – 8pm<br>Sunday: Closed</p></div>
+            </div>
+            <div class="copyright">${copyright}</div>
+        `;
+        saveContentToStorage();
+    }
+    function saveContentToStorage() { localStorage.setItem('stepCultureFullContent', JSON.stringify({ slogan:document.getElementById('editSlogan').value, heading:document.getElementById('editHeading').value, offer:document.getElementById('editOffer').value, benefits:document.getElementById('editBenefits').value, rating:document.getElementById('editRating').value, badges:[1,2,3,4,5].map(i=>document.getElementById(`badge${i}`).value), features:[1,2,3,4,5].map(i=>document.getElementById(`feature${i}`).value), footerAddress:document.getElementById('footerAddress').value, copyright:document.getElementById('copyrightText').value })); }
+    function loadProducts() { let stored = localStorage.getItem('stepCultureShoes'); if(stored) products = JSON.parse(stored); else products = [{id:1,name:"Heritage Oxford",desc:"Premium leather formal shoes",oldPrice:18500,newPrice:13900,image:""},{id:2,name:"Gentleman Loafers",desc:"Soft suede elegant design",oldPrice:16900,newPrice:12500,image:""},{id:3,name:"Commander Boots",desc:"Military style tough sole",oldPrice:21000,newPrice:16900,image:""}]; saveProducts(); renderProducts(); }
+    function saveProducts() { localStorage.setItem('stepCultureShoes', JSON.stringify(products)); }
+    function renderProducts() { let grid = document.getElementById('productsGrid'); if(!grid) return; grid.innerHTML = ''; products.forEach(prod=>{ let imgHtml = (prod.image && prod.image.startsWith('data')) ? `<img src="${prod.image}">` : `<div style="padding:20px;"><i class="fas fa-image" style="font-size:40px; color:#2ecc71;"></i><br>Add Image</div>`; let card = document.createElement('div'); card.className = 'product-card'; card.style.position='relative'; card.innerHTML = `<div class="sale-badge">🔥 SALE</div><div class="product-img">${imgHtml}</div><div class="product-info"><div class="product-title">${prod.name}</div><div class="product-desc">${prod.desc}</div><div class="price"><span class="old-price">Rs. ${prod.oldPrice.toLocaleString()}</span><span class="new-price">Rs. ${prod.newPrice.toLocaleString()}</span></div><div class="btn-group"><a class="btn-wa" href="#" target="_blank"><i class="fab fa-whatsapp"></i> Order</a><button class="btn-form" data-id="${prod.id}"><i class="fas fa-edit"></i> Form</button><button class="btn-edit" data-id="${prod.id}"><i class="fas fa-pen"></i> Edit</button><button class="btn-delete" data-id="${prod.id}"><i class="fas fa-trash"></i> Del</button></div></div>`; let wa = card.querySelector('.btn-wa'); wa.href = `https://wa.me/923001234567?text=${encodeURIComponent(`*${prod.name}*\n${prod.desc}\nPrice: Rs.${prod.newPrice}`)}`; card.querySelector('.btn-form').onclick = ()=>openOrderModal(prod); card.querySelector('.btn-edit').onclick = ()=>editProduct(prod.id); card.querySelector('.btn-delete').onclick = ()=>{ if(confirm("Delete this product?")) { products = products.filter(p=>p.id!==prod.id); saveProducts(); renderProducts(); } }; grid.appendChild(card); }); }
+    function editProduct(id) { let prod = products.find(p=>p.id===id); if(prod) { document.getElementById('editId').value = prod.id; document.getElementById('prodName').value = prod.name; document.getElementById('prodDesc').value = prod.desc; document.getElementById('oldPrice').value = prod.oldPrice; document.getElementById('newPrice').value = prod.newPrice; if(prod.image && prod.image.startsWith('data')) { document.getElementById('imagePreview').src = prod.image; document.getElementById('imagePreview').style.display = 'block'; document.getElementById('imageData').value = prod.image; } document.getElementById('adminPanel').classList.add('show'); } }
+    const productFormHtml = `<h3 style="color:#2ecc71; margin-top:25px;">Add/Edit Product</h3><input type="hidden" id="editId"><div class="form-group"><label>Product Name</label><input type="text" id="prodName" required></div><div class="form-group"><label>Description</label><textarea id="prodDesc" rows="2"></textarea></div><div class="form-group"><label>Old Price (PKR)</label><input type="number" id="oldPrice" required></div><div class="form-group"><label>New Price (PKR)</label><input type="number" id="newPrice" required></div><div class="form-group"><label>Upload Image</label><input type="file" id="imageUpload" accept="image/*"><img id="imagePreview" class="image-preview" style="display:none; width:70px; margin-top:10px;"><input type="hidden" id="imageData"></div><button type="submit" class="btn-save" id="productSubmitBtn">Save Product</button>`;
+    document.getElementById('adminPanel').insertAdjacentHTML('beforeend', productFormHtml);
+    document.getElementById('saveAllContent').addEventListener('click', ()=>{ renderAllContent(); alert("All page content saved!"); });
+    document.getElementById('adminPanel').addEventListener('submit', (e)=>{ if(e.target.id !== 'saveAllContent') { e.preventDefault(); let id = document.getElementById('editId').value; let name = document.getElementById('prodName').value; let desc = document.getElementById('prodDesc').value; let oldPrice = parseFloat(document.getElementById('oldPrice').value); let newPrice = parseFloat(document.getElementById('newPrice').value); let image = document.getElementById('imageData').value; if(id==="") products.push({id:Date.now(),name,desc,oldPrice,newPrice,image}); else { let idx = products.findIndex(p=>p.id==id); if(idx!==-1) products[idx] = {id:parseInt(id),name,desc,oldPrice,newPrice,image}; } saveProducts(); renderProducts(); document.getElementById('editId').value = ''; document.getElementById('prodName').value = ''; document.getElementById('prodDesc').value = ''; document.getElementById('oldPrice').value = ''; document.getElementById('newPrice').value = ''; document.getElementById('imageData').value = ''; document.getElementById('imagePreview').style.display = 'none'; document.getElementById('imageUpload').value = ''; alert("Product saved!"); } });
+    document.getElementById('imageUpload')?.addEventListener('change', (e)=>{ let file = e.target.files[0]; if(file) { let reader = new FileReader(); reader.onload = (ev)=>{ document.getElementById('imageData').value = ev.target.result; document.getElementById('imagePreview').src = ev.target.result; document.getElementById('imagePreview').style.display = 'block'; }; reader.readAsDataURL(file); } });
+    let currentOrder = null;
+    function openOrderModal(prod) { currentOrder = prod; document.getElementById('modalProductName').value = `${prod.name} (Rs.${prod.newPrice})`; document.getElementById('orderModal').style.display = 'flex'; }
+    document.getElementById('closeModal').onclick = ()=>document.getElementById('orderModal').style.display = 'none';
+    document.getElementById('orderFormModal').addEventListener('submit', (e)=>{ e.preventDefault(); if(!currentOrder) return; let name = document.getElementById('customerName').value, phone = document.getElementById('phoneNumber').value, city = document.getElementById('city').value, address = document.getElementById('address').value; if(!name || !phone) { alert("Name and phone required"); return; } let msg = `*NEW ORDER - Step Culture*\nProduct: ${currentOrder.name}\nPrice: Rs.${currentOrder.newPrice}\nName: ${name}\nWhatsApp: ${phone}\nCity: ${city}\nAddress: ${address}`; window.open(`https://wa.me/923001234567?text=${encodeURIComponent(msg)}`, '_blank'); document.getElementById('orderModal').style.display = 'none'; document.getElementById('orderFormModal').reset(); });
+    document.getElementById('adminToggleBtn').onclick = ()=>document.getElementById('adminPanel').classList.toggle('show');
+    loadContent(); loadProducts();
+</script>
+</body>
+</html>
